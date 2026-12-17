@@ -5,6 +5,7 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 import { CustomOgImagesEmitterName } from "../plugins/emitters/ogImage"
+import { FontProviderEmitterName } from "../plugins/emitters/fontProvider"
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -34,6 +35,9 @@ export default (() => {
     const usesCustomOgImage = ctx.cfg.plugins.emitters.some(
       (e) => e.name === CustomOgImagesEmitterName,
     )
+    const usesFontProvider = ctx.cfg.plugins.emitters.some(
+      (e) => e.name === FontProviderEmitterName,
+    )
     const ogImageDefaultPath = `https://${cfg.baseUrl}/static/og-image.png`
 
     return (
@@ -49,6 +53,9 @@ export default (() => {
               <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />
             )}
           </>
+        )}
+        {usesFontProvider && (
+          <link rel="stylesheet" href={joinSegments(baseDir, "fonts.css")} />
         )}
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />

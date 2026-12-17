@@ -75,6 +75,10 @@ const config: QuartzConfig = {
       Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
+      Plugin.CJKTypography({
+        autoDetect: true,
+        minCJKRatio: 0.3,
+      }),
     ],
     filters: [Plugin.RemoveDrafts()],
     emitters: [
@@ -93,6 +97,27 @@ const config: QuartzConfig = {
       Plugin.NotFoundPage(),
 
       Plugin.CustomOgImages(),
+      Plugin.FontProvider({
+        fonts: [
+          // Google Fonts for Latin text
+          {
+            name: "Inter",
+            source: "google",
+            role: "latin",
+            weights: [400, 600, 700],
+          },
+          // CDN font for CJK text
+          {
+            name: "LXGW Neo XiHei",
+            source: "cdn",
+            role: "cjk",
+            cdnUrl:
+              "https://cdn.jsdelivr.net/npm/lxgw-neoxihei-web@latest/LXGWNeoXiHei-Regular.woff2",
+            weights: [400],
+          },
+        ],
+        enableCJKTypography: true,
+      }),
     ],
   },
 }
